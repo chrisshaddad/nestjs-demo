@@ -4,6 +4,7 @@ import {
   Delete,
   Get,
   Param,
+  ParseIntPipe,
   Patch,
   Post,
 } from '@nestjs/common';
@@ -19,8 +20,8 @@ export class PublishersController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.publishersService.findOne(+id);
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.publishersService.findOne(id);
   }
 
   @Post()
@@ -32,15 +33,15 @@ export class PublishersController {
 
   @Patch(':id')
   update(
-    @Param('id') id: string,
+    @Param('id', ParseIntPipe) id: number,
     @Body()
     bookUpdate: Parameters<typeof PublishersService.prototype.update>[1],
   ) {
-    return this.publishersService.update(+id, bookUpdate);
+    return this.publishersService.update(id, bookUpdate);
   }
 
   @Delete(':id')
-  delete(@Param('id') id: string) {
-    return this.publishersService.delete(+id);
+  delete(@Param('id', ParseIntPipe) id: number) {
+    return this.publishersService.delete(id);
   }
 }

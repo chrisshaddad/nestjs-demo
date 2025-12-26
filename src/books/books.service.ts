@@ -1,14 +1,7 @@
 import { Except } from 'type-fest';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { AuthorsService } from '../authors/authors.service';
-
-type IBook = {
-  id: number;
-  title: string;
-  authorId: number;
-  publisherId: number;
-  genreIds: number[];
-};
+import type { IAuthor, IBook } from 'src/types';
 
 @Injectable()
 export class BooksService {
@@ -38,8 +31,30 @@ export class BooksService {
 
   constructor(private readonly authorsService: AuthorsService) {}
 
-  findAll() {
-    return this.books;
+  findAll(includeAuthor?: boolean) {
+    if (includeAuthor !== true) {
+      return this.books;
+    }
+
+    return this.books.map((book) => {
+      const author = this.authorsService.findOne(book.authorId);
+
+      if (author == null) {
+        throw new NotFoundException(
+          `Author with ID ${book.authorId} not found`,
+        );
+      }
+
+      return {
+        ...book,
+        author: {
+          id: author.id,
+          name: author.name,
+        },
+      } satisfies IBook & {
+        author: Pick<IAuthor, 'id' | 'name'>;
+      };
+    });
   }
 
   findOne(id: number) {

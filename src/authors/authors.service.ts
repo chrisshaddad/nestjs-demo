@@ -1,10 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-
-type IAuthor = {
-  id: number;
-  name: string;
-  email: string;
-};
+import type { IAuthor } from 'src/types';
 
 @Injectable()
 export class AuthorsService {

@@ -1,10 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import type { IPublisher } from 'src/types';
 import type { Except } from 'type-fest';
-
-type IPublisher = {
-  id: number;
-  name: string;
-};
 
 @Injectable()
 export class PublishersService {

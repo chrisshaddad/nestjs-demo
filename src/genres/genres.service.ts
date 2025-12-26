@@ -1,10 +1,6 @@
 import { Except } from 'type-fest';
 import { Injectable, NotFoundException } from '@nestjs/common';
-
-type IGenre = {
-  id: number;
-  name: string;
-};
+import type { IGenre } from 'src/types';
 
 @Injectable()
 export class GenresService {

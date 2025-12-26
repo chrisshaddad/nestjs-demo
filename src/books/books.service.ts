@@ -6,6 +6,7 @@ type IBook = {
   id: number;
   title: string;
   authorId: number;
+  publisherId: number;
 };
 
 @Injectable()
@@ -15,16 +16,19 @@ export class BooksService {
       id: 1,
       title: 'Pride and Prejudice',
       authorId: 1,
+      publisherId: 1,
     },
     {
       id: 2,
       title: 'Great Expectations',
       authorId: 2,
+      publisherId: 2,
     },
     {
       id: 3,
       title: 'Adventures of Huckleberry Finn',
       authorId: 3,
+      publisherId: 3,
     },
   ];
 

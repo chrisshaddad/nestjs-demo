@@ -1,8 +1,14 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 
+type IAuthor = {
+  id: number;
+  name: string;
+  email: string;
+};
+
 @Injectable()
 export class AuthorsService {
-  private authors = [
+  private authors: IAuthor[] = [
     {
       id: 1,
       name: 'Jane Austen',
@@ -33,7 +39,7 @@ export class AuthorsService {
   }
 
   create(author: { name: string; email: string }) {
-    const newAuthor = {
+    const newAuthor: IAuthor = {
       id: this.authors[this.authors.length - 1].id + 1,
       ...author,
     };

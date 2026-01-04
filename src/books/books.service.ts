@@ -34,7 +34,13 @@ export class BooksService {
     },
   ];
 
-  findAll() {
+  findAll(includeAuthor?: string) {
+    if (includeAuthor === 'true') {
+      return this.books.map((book) => ({
+        ...book,
+        author: this.authorsService.findOne(book.authorId),
+      }));
+    }
     return this.books;
   }
 

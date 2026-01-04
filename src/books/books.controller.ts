@@ -4,8 +4,10 @@ import {
   Delete,
   Get,
   Param,
+  ParseIntPipe,
   Patch,
   Post,
+  Query,
 } from '@nestjs/common';
 import { BooksService } from './books.service';
 
@@ -14,12 +16,12 @@ export class BooksController {
   constructor(private readonly booksService: BooksService) {}
 
   @Get()
-  findAll() {
-    return { books: this.booksService.findAll() };
+  findAll(@Query('includeAuthor') includeAuthor?: string) {
+    return { books: this.booksService.findAll(includeAuthor?.toLowerCase()) };
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
+  findOne(@Param('id', ParseIntPipe) id: string) {
     return this.booksService.findOne(+id);
   }
 
@@ -38,7 +40,7 @@ export class BooksController {
 
   @Patch(':id')
   update(
-    @Param('id') id: string,
+    @Param('id', ParseIntPipe) id: string,
     @Body()
     bookUpdate: {
       title?: string;

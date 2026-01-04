@@ -23,7 +23,7 @@ export class AuthorsController {
 
   @Get(':id')
   @ApiOperation({ summary: 'Retrieve an author by ID' })
-  findOne(@Param('id', ParseIntPipe) id: string) {
+  findOne(@Param('id', ParseIntPipe) id: number) {
     return this.authorsService.findOne(+id);
   }
 
@@ -36,7 +36,7 @@ export class AuthorsController {
   @Patch(':id')
   @ApiOperation({ summary: 'Update an author by ID' })
   update(
-    @Param('id', ParseIntPipe) id: string,
+    @Param('id', ParseIntPipe) id: number,
     @Body() authorUpdate: { name?: string; email?: string },
   ) {
     return this.authorsService.update(+id, authorUpdate);
@@ -44,7 +44,7 @@ export class AuthorsController {
 
   @Delete(':id')
   @ApiOperation({ summary: 'Delete an author by ID' })
-  delete(@Param('id', ParseIntPipe) id: string) {
+  delete(@Param('id', ParseIntPipe) id: number) {
     return this.authorsService.delete(+id);
   }
 }

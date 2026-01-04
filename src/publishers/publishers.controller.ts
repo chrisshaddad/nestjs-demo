@@ -22,7 +22,7 @@ export class PublishersController {
   }
   @Get(':id')
   @ApiOperation({ summary: 'Retrieve a publisher by ID' })
-  findOne(@Param('id', ParseIntPipe) id: string) {
+  findOne(@Param('id', ParseIntPipe) id: number) {
     return { publisher: this.publishersService.findOne(+id) };
   }
   @Post()
@@ -33,14 +33,14 @@ export class PublishersController {
   @Patch(':id')
   @ApiOperation({ summary: 'Update a publisher by ID' })
   update(
-    @Param('id', ParseIntPipe) id: string,
+    @Param('id', ParseIntPipe) id: number,
     @Body() publisherUpdate: { name?: string },
   ) {
     return this.publishersService.update(+id, publisherUpdate);
   }
   @Delete(':id')
   @ApiOperation({ summary: 'Delete a publisher by ID' })
-  delete(@Param('id', ParseIntPipe) id: string) {
+  delete(@Param('id', ParseIntPipe) id: number) {
     return this.publishersService.delete(+id);
   }
 }

@@ -23,7 +23,12 @@ export class GenresController {
 
   @Get(':id')
   @ApiOperation({ summary: 'Retrieve a genre by ID' })
-  findOne(@Param('id', ParseIntPipe) id: string) {
+  @ApiParam({
+    name: 'id',
+    description: 'The ID of the genre',
+    required: true,
+  })
+  findOne(@Param('id', ParseIntPipe) id: number) {
     return this.genresService.findOne(+id);
   }
 
@@ -36,7 +41,7 @@ export class GenresController {
   @Patch(':id')
   @ApiOperation({ summary: 'Update a genre by ID' })
   update(
-    @Param('id', ParseIntPipe) id: string,
+    @Param('id', ParseIntPipe) id: number,
     @Body() genreUpdate: { name?: string },
   ) {
     return this.genresService.update(+id, genreUpdate);
@@ -44,7 +49,7 @@ export class GenresController {
 
   @Delete(':id')
   @ApiOperation({ summary: 'Delete a genre by ID' })
-  delete(@Param('id', ParseIntPipe) id: string) {
+  delete(@Param('id', ParseIntPipe) id: number) {
     return this.genresService.delete(+id);
   }
 }

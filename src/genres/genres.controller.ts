@@ -4,6 +4,7 @@ import {
   Delete,
   Get,
   Param,
+  ParseIntPipe,
   Patch,
   Post,
 } from '@nestjs/common';
@@ -17,7 +18,7 @@ export class GenresController {
     return { genres: this.genresService.findAll() };
   }
   @Get(':id')
-  findOne(@Param('id') id: string) {
+  findOne(@Param('id', ParseIntPipe) id: string) {
     return this.genresService.findOne(+id);
   }
   @Post()
@@ -26,11 +27,14 @@ export class GenresController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() genreUpdate: { name?: string }) {
+  update(
+    @Param('id', ParseIntPipe) id: string,
+    @Body() genreUpdate: { name?: string },
+  ) {
     return this.genresService.update(+id, genreUpdate);
   }
   @Delete(':id')
-  delete(@Param('id') id: string) {
+  delete(@Param('id', ParseIntPipe) id: string) {
     return this.genresService.delete(+id);
   }
 }

@@ -59,7 +59,6 @@ export class BooksService {
     return this.books.filter((book) => book.authorId === authorId);
   }
 
-  // IMPORTANT: keep this returning Book only (so update/delete can safely use it)
   findOne(id: number): Book {
     const book = this.books.find((b) => b.id === id);
     if (!book) throw new NotFoundException('Book not found');
@@ -83,7 +82,6 @@ export class BooksService {
     publisherId: number,
     genreIds: number[],
   ): Book {
-    // validate references (throws if not found)
     this.authorsService.findOne(authorId);
     this.publishersService.findOne(publisherId);
     this.validateGenreIds(genreIds ?? []);
@@ -112,7 +110,6 @@ export class BooksService {
   ): Book {
     const book = this.findOne(id);
 
-    // validate references (throws if not found)
     this.authorsService.findOne(authorId);
     this.publishersService.findOne(publisherId);
     this.validateGenreIds(genreIds ?? []);

@@ -29,8 +29,14 @@ export class BooksService {
 
   constructor(private readonly authorsService: AuthorsService) {}
 
-  findAll() {
-    return this.books;
+  findAll(includeAuthor = false) {
+    if (!includeAuthor) {
+      return this.books;
+    }
+    return this.books.map((book) => {
+      const { authorId, ...rest } = book;
+      return { ...rest, author: this.authorsService.findOne(authorId) };
+    });
   }
 
   findOne(id: number) {

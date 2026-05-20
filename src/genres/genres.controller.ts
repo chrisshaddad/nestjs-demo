@@ -44,7 +44,10 @@ export class GenresController {
   @ApiOperation({ summary: 'Update a genre' })
   @ApiResponse({ status: 200, description: 'Genre updated' })
   @ApiResponse({ status: 404, description: 'Genre not found' })
-  update(@Param('id', ParseIntPipe) id: number, @Body() genreUpdate: UpdateGenreDto) {
+  update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() genreUpdate: UpdateGenreDto,
+  ) {
     return this.genresService.update(id, genreUpdate);
   }
 

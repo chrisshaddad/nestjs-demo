@@ -44,7 +44,10 @@ export class PublishersController {
   @ApiOperation({ summary: 'Update a publisher' })
   @ApiResponse({ status: 200, description: 'Publisher updated' })
   @ApiResponse({ status: 404, description: 'Publisher not found' })
-  update(@Param('id', ParseIntPipe) id: number, @Body() publisherUpdate: UpdatePublisherDto) {
+  update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() publisherUpdate: UpdatePublisherDto,
+  ) {
     return this.publishersService.update(id, publisherUpdate);
   }
 

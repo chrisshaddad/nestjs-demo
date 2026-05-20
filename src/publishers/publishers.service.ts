@@ -3,17 +3,17 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 @Injectable()
 export class PublishersService {
   private publishers = [
-    { 
+    {
       id: 1,
-      name: 'Penguin Books' 
+      name: 'Penguin Books',
     },
-    { 
-      id: 2, 
-      name: 'HarperCollins' 
+    {
+      id: 2,
+      name: 'HarperCollins',
     },
-    { 
-      id: 3, 
-      name: 'Oxford University Press' 
+    {
+      id: 3,
+      name: 'Oxford University Press',
     },
   ];
 

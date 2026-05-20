@@ -3,21 +3,21 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 @Injectable()
 export class GenresService {
   private genres = [
-    { 
-      id: 1, 
-      name: 'Fiction'
+    {
+      id: 1,
+      name: 'Fiction',
     },
-    { 
-      id: 2, 
-      name: 'Classic' 
+    {
+      id: 2,
+      name: 'Classic',
     },
-    { 
-      id: 3, 
-      name: 'Adventure' 
+    {
+      id: 3,
+      name: 'Adventure',
     },
-    { 
-      id: 4, 
-      name: 'Romance' 
+    {
+      id: 4,
+      name: 'Romance',
     },
   ];
 
@@ -36,9 +36,7 @@ export class GenresService {
   create(genre: { name: string }) {
     const newGenre = {
       id:
-        this.genres.length > 0
-          ? this.genres[this.genres.length - 1].id + 1
-          : 1,
+        this.genres.length > 0 ? this.genres[this.genres.length - 1].id + 1 : 1,
       ...genre,
     };
     this.genres.push(newGenre);

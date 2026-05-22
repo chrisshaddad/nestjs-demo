@@ -2,3 +2,4 @@
   "extends": "./tsconfig.json",
   "exclude": ["node_modules", "test", "dist", "**/*spec.ts"]
 }
+.prettierrc eslint.config.mjs nest-cli.json package-lock.json package.json README.md tsconfig.build.json

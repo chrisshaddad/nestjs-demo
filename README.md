@@ -30,6 +30,8 @@ npm run start:dev
 
 Access the application at `http://localhost:3000`.
 
+**API docs:** with the server running, OpenAPI (Swagger) UI is at `http://localhost:3000/api` (also available as `/api-json` for the raw spec).
+
 ### Commands you might find useful
 
 Generate a new module:

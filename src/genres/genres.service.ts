@@ -50,9 +50,14 @@ export class GenresService {
     if (genreIndex === -1) {
       throw new NotFoundException(`Genre with ID ${id} not found.`);
     }
-    const books = this.booksService.findAll().filter((book) => book.genreIds.includes(id));
+    const books = this.booksService
+      .findAll()
+      .filter((book) => (book.genreIds ?? []).includes(id));
     books.forEach((book) => {
-      this.booksService.update(book.id, { genreIds: book.genreIds.filter((genreId) => genreId !== id) });
+      const genreIds = book.genreIds ?? [];
+      this.booksService.update(book.id, {
+        genreIds: genreIds.filter((genreId) => genreId !== id),
+      });
     });
     this.genres.splice(genreIndex, 1);
     return genreIndex;

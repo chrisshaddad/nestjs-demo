@@ -29,16 +29,30 @@ export class BooksService {
 
   constructor(private readonly authorsService: AuthorsService) {}
 
-  findAll() {
-    return this.books;
+  findAll(includeAuthor?: boolean) {
+    return this.books.map((book) => {
+      if (includeAuthor) {
+        return {
+          ...book,
+          author: this.authorsService.findOne(book.authorId),
+        };
+      }
+      return { ...book };
+    });
   }
 
-  findOne(id:number) {
+  findOne(id: number, includeAuthor?: boolean) {
     const book = this.books.find((book) => book.id === id);
     if (!book) {
       throw new NotFoundException(`Book with ID ${id} not found.`);
     }
-    return book;
+    if (includeAuthor) {
+      return {
+        ...book,
+        author: this.authorsService.findOne(book.authorId),
+      };
+    }
+    return { ...book };
   }
 
   create(book: { title: string; authorId: number; publisherId: number; genreIds: number[]}) {

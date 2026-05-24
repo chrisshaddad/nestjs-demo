@@ -7,5 +7,6 @@ import { AuthorsModule } from 'src/authors/authors.module';
   providers: [BooksService],
   controllers: [BooksController],
   imports: [AuthorsModule],
+  exports: [BooksService],
 })
 export class BooksModule {}

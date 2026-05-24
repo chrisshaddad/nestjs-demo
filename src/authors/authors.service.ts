@@ -1,4 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { CreateAuthorDto } from './dto/create-author.dto';
+import { UpdateAuthorDto } from './dto/update-author.dto';
 
 @Injectable()
 export class AuthorsService {
@@ -32,7 +34,7 @@ export class AuthorsService {
     return author;
   }
 
-  create(author: { name: string; email: string }) {
+  create(author: CreateAuthorDto) {
     const newAuthor = {
       id: this.authors[this.authors.length - 1].id + 1,
       ...author,
@@ -41,7 +43,7 @@ export class AuthorsService {
     return newAuthor;
   }
 
-  update(id: number, author: { name?: string; email?: string }) {
+  update(id: number, author: UpdateAuthorDto) {
     const authorIndex = this.authors.findIndex((author) => author.id === id);
 
     if (authorIndex === -1) {

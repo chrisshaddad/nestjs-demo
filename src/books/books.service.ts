@@ -9,18 +9,21 @@ export class BooksService {
       title: 'Book Title',
       authorId: 1,
       publisherId: 1,
+      genreIds: [1, 2],
     },
     {
       id: 2,
       title: 'Book Title 2',
       authorId: 2,
       publisherId: 2,
+      genreIds: [2, 3],
     },
     {
       id: 3,
       title: 'Book Title 3',
       authorId: 3,
       publisherId: 3,
+      genreIds: [3, 1],
     },
   ];
 
@@ -38,7 +41,7 @@ export class BooksService {
     return book;
   }
 
-  create(book: { title: string; authorId: number; publisherId: number}) {
+  create(book: { title: string; authorId: number; publisherId: number; genreIds: number[]}) {
     const newBook = {
       id: this.books[ this.books.length - 1].id + 1,
       ...book,
@@ -47,7 +50,7 @@ export class BooksService {
     return newBook;
   }
 
-  update(id: number, book: {title?: string, authorId?: number; publisherId?: number}) {
+  update(id: number, book: {title?: string, authorId?: number; publisherId?: number; genreIds?: number[]}) {
     const bookIndex = this.books.findIndex((book) => book.id === id);
     if (bookIndex === -1) {
       throw new NotFoundException(`Book with ID ${id} not found.`);

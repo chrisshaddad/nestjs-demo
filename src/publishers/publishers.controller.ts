@@ -5,7 +5,6 @@ import { PublishersService } from './publishers.service';
 export class PublishersController {
   constructor(private readonly publishersService: PublishersService) {}
 
-  // TODO: Implement publisher controller methods
   @Get()
   findAll() {
     return { publishers: this.publishersService.findAll()};

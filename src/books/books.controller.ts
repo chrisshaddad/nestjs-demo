@@ -5,7 +5,6 @@ import { BooksService } from './books.service';
 export class BooksController {
   constructor(private readonly booksService: BooksService) {}
 
-  // TODO: Implement book controller methods
   @Get()
   findAll() {
     return { books: this.booksService.findAll()};
@@ -17,14 +16,14 @@ export class BooksController {
   }
 
   @Post()
-  create(@Body() book: { title: string; authorId: number, publisherId: number}) {
+  create(@Body() book: { title: string; authorId: number, publisherId: number; genreIds: number[]}) {
     return this.booksService.create(book);
   }
 
   @Patch(':id')
   update(
     @Param('id') id: string,
-    @Body() bookUpdate: {title?: string; authorId?: number; publisherId?: number},
+    @Body() bookUpdate: {title?: string; authorId?: number; publisherId?: number; genreIds?: number[]},
   ){
     return this.booksService.update(+id, bookUpdate);
   }

@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { AuthorsService } from '../authors/authors.service';
+import { CreateBookDto } from './dto/create-book.dto/create-book.dto';
 
 @Injectable()
 export class BooksService {
@@ -38,5 +39,17 @@ export class BooksService {
     }
 
     return book;
+  }
+
+  //add create method
+  create(createBookDto: CreateBookDto) {
+    const { title, authorId } = createBookDto;
+    const newBook = {
+      id: this.books.length + 1,
+      title,
+      authorId,
+    };
+    this.books.push(newBook);
+    return newBook;
   }
 }

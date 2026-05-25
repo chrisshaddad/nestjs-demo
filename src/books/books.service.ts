@@ -35,7 +35,13 @@ export class BooksService {
   constructor(private readonly authorsService: AuthorsService, private readonly publishersService: PublishersService, private readonly genresService: GenresService) {}
 
   //add findAll method
-  findAll() {
+  findAll(includeAuthor: boolean = false) {
+    if (includeAuthor) {
+      return this.books.map(book => {
+        const author = this.authorsService.findOne(book.authorId);
+        return { ...book, author };
+      });
+    }
     return this.books;
   }
 

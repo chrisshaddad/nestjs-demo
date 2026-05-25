@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Post, Patch, Delete } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Patch, Delete, Query } from '@nestjs/common';
 import { BooksService } from './books.service';
 import { CreateBookDto } from './dto/create-book.dto/create-book.dto';
 import { UpdateBookDto } from './dto/update-book.dto/update-book.dto';
@@ -11,8 +11,8 @@ export class BooksController {
 
   //return all books
   @Get()
-  findAll() {
-    return this.booksService.findAll();
+  findAll(@Query('includeAuthor') includeAuthor: string) {
+    return this.booksService.findAll(includeAuthor === 'true');
   }
 
   //return specific book by id

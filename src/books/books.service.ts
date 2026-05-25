@@ -3,6 +3,7 @@ import { AuthorsService } from '../authors/authors.service';
 import { CreateBookDto } from './dto/create-book.dto/create-book.dto';
 import { UpdateBookDto } from './dto/update-book.dto/update-book.dto';
 import { PublishersService } from 'src/publishers/publishers.service';
+import { GenresService } from 'src/genres/genres.service';
 
 @Injectable()
 export class BooksService {
@@ -13,22 +14,25 @@ export class BooksService {
       title: 'The Sun is Also a Star',
       authorId: 1,
       publisherId: 1,
+      genreIds: [3, 7],
     },
     {
       id: 2,
       title: 'Let Them Theory',
       authorId: 2,
       publisherId: 1,
+      genreIds: [9],
     },
     {
       id: 3,
       title: 'We Were Liars',
       authorId:3,
       publisherId: 2,
+      genreIds: [3, 7]
     }
   ];
 
-  constructor(private readonly authorsService: AuthorsService, private readonly publishersService: PublishersService) {}
+  constructor(private readonly authorsService: AuthorsService, private readonly publishersService: PublishersService, private readonly genresService: GenresService) {}
 
   //add findAll method
   findAll() {
@@ -48,16 +52,21 @@ export class BooksService {
 
   //add create method
   create(createBookDto: CreateBookDto) {
-    const { title, authorId, publisherId } = createBookDto;
+    const { title, authorId, publisherId, genreIds = [] } = createBookDto;
     const newBook = {
       id: this.books.length + 1,
       title,
       authorId,
       publisherId,
+      genreIds
     };
     //validate author and publisher exist
     this.authorsService.findOne(authorId);
     this.publishersService.findOne(publisherId);
+    //validate that genres exist
+    genreIds.forEach(genreId => {
+      this.genresService.findOne(genreId);
+    });
 
     this.books.push(newBook);
     return newBook;
@@ -73,6 +82,12 @@ export class BooksService {
 
     if (updateBookDto.publisherId) {
       this.publishersService.findOne(updateBookDto.publisherId);
+    }
+
+    if (updateBookDto.genreIds) {
+      updateBookDto.genreIds.forEach(genreId => {
+        this.genresService.findOne(genreId);
+      });
     }
 
     const updatedBook = { ...book, ...updateBookDto };

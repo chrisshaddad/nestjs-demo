@@ -1,8 +1,11 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { Author } from './entities/author.entity';
+import { CreateAuthorDto } from './dto/create-author.dto';
+import { UpdateAuthorDto } from './dto/update-author.dto';
 
 @Injectable()
 export class AuthorsService {
-  private authors = [
+  private authors: Author[] = [
     {
       id: 1,
       name: 'Jane Austen',
@@ -20,11 +23,11 @@ export class AuthorsService {
     },
   ];
 
-  findAll() {
+  findAll(): Author[] {
     return this.authors;
   }
 
-  findOne(id: number) {
+  findOne(id: number): Author {
     const author = this.authors.find((author) => author.id === id);
     if (!author) {
       throw new NotFoundException(`Author with ID ${id} not found`);
@@ -32,16 +35,21 @@ export class AuthorsService {
     return author;
   }
 
-  create(author: { name: string; email: string }) {
-    const newAuthor = {
-      id: this.authors[this.authors.length - 1].id + 1,
-      ...author,
+  create(createAuthorDto: CreateAuthorDto): Author {
+    const nextId =
+      this.authors.length > 0
+        ? Math.max(...this.authors.map((a) => a.id)) + 1
+        : 1;
+
+    const newAuthor: Author = {
+      id: nextId,
+      ...createAuthorDto,
     };
     this.authors.push(newAuthor);
     return newAuthor;
   }
 
-  update(id: number, author: { name?: string; email?: string }) {
+  update(id: number, updateAuthorDto: UpdateAuthorDto): Author {
     const authorIndex = this.authors.findIndex((author) => author.id === id);
 
     if (authorIndex === -1) {
@@ -49,18 +57,16 @@ export class AuthorsService {
     }
     this.authors[authorIndex] = {
       ...this.authors[authorIndex],
-      ...author,
+      ...updateAuthorDto,
     };
     return this.authors[authorIndex];
   }
 
-  delete(id: number) {
+  delete(id: number): void {
     const authorIndex = this.authors.findIndex((author) => author.id === id);
     if (authorIndex === -1) {
       throw new NotFoundException(`Author with ID ${id} not found`);
     }
     this.authors.splice(authorIndex, 1);
-
-    return authorIndex;
   }
 }

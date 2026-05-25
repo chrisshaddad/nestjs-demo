@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { AuthorsService } from '../authors/authors.service';
 
 @Injectable()
@@ -23,4 +23,20 @@ export class BooksService {
   ];
 
   constructor(private readonly authorsService: AuthorsService) {}
+
+  //add findAll method
+  findAll() {
+    return this.books;
+  }
+
+  //add findOne method
+  findOne(id: number) {
+    const book = this.books.find(book => book.id === id);
+
+    if (!book) {
+      throw new NotFoundException(`Book with ID ${id} not found`);
+    }
+
+    return book;
+  }
 }

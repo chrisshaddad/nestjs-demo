@@ -4,6 +4,8 @@ export type Book = {
   description: string;
   publishedYear: number;
   authorId: number;
+  publisherId: number;
+  genreIds: number[];
 };
 
 export type CreateBookInput = Omit<Book, 'id'>;

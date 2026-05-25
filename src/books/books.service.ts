@@ -1,5 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { AuthorsService } from '../authors/authors.service';
+import { GenresService } from '../genres/genres.service';
+import { PublishersService } from '../publishers/publishers.service';
 import type { Book, CreateBookInput, UpdateBookInput } from './types/book.types';
 
 @Injectable()
@@ -11,6 +13,8 @@ export class BooksService {
       description: 'A novel about manners and marriage in Regency England.',
       publishedYear: 1813,
       authorId: 1,
+      publisherId: 1,
+      genreIds: [1, 2],
     },
     {
       id: 2,
@@ -18,6 +22,8 @@ export class BooksService {
       description: 'A historical novel set in London and Paris.',
       publishedYear: 1859,
       authorId: 2,
+      publisherId: 2,
+      genreIds: [2, 3],
     },
     {
       id: 3,
@@ -25,10 +31,16 @@ export class BooksService {
       description: 'A coming-of-age story on the Mississippi River.',
       publishedYear: 1884,
       authorId: 3,
+      publisherId: 3,
+      genreIds: [1, 4],
     },
   ];
 
-  constructor(private readonly authorsService: AuthorsService) {}
+  constructor(
+    private readonly authorsService: AuthorsService,
+    private readonly publishersService: PublishersService,
+    private readonly genresService: GenresService,
+  ) {}
 
   findAll() {
     return this.books;
@@ -43,20 +55,14 @@ export class BooksService {
   }
 
   create(book: CreateBookInput) {
-    try {
-      this.authorsService.findOne(book.authorId);
-    } catch (error) {
-      if (error instanceof NotFoundException) {
-        throw new NotFoundException(
-          `Cannot create book: author with ID ${book.authorId} not found`,
-        );
-      }
-      throw error;
-    }
+    this.ensureAuthorExists(book.authorId, 'create');
+    this.ensurePublisherExists(book.publisherId, 'create');
+    const genreIds = this.ensureGenresExist(book.genreIds, 'create');
 
     const newBook = {
       id: this.books.length ? this.books[this.books.length - 1].id + 1 : 1,
       ...book,
+      genreIds,
     };
 
     this.books.push(newBook);
@@ -71,16 +77,15 @@ export class BooksService {
     }
 
     if (bookUpdate.authorId !== undefined) {
-      try {
-        this.authorsService.findOne(bookUpdate.authorId);
-      } catch (error) {
-        if (error instanceof NotFoundException) {
-          throw new NotFoundException(
-            `Cannot update book: author with ID ${bookUpdate.authorId} not found`,
-          );
-        }
-        throw error;
-      }
+      this.ensureAuthorExists(bookUpdate.authorId, 'update');
+    }
+
+    if (bookUpdate.publisherId !== undefined) {
+      this.ensurePublisherExists(bookUpdate.publisherId, 'update');
+    }
+
+    if (bookUpdate.genreIds !== undefined) {
+      bookUpdate.genreIds = this.ensureGenresExist(bookUpdate.genreIds, 'update');
     }
 
     this.books[bookIndex] = {
@@ -102,5 +107,56 @@ export class BooksService {
     this.books.splice(bookIndex, 1);
 
     return deletedBook;
+  }
+
+  private ensureAuthorExists(authorId: number, action: 'create' | 'update') {
+    try {
+      this.authorsService.findOne(authorId);
+    } catch (error) {
+      if (error instanceof NotFoundException) {
+        throw new NotFoundException(
+          `Cannot ${action} book: author with ID ${authorId} not found`,
+        );
+      }
+      throw error;
+    }
+  }
+
+  private ensurePublisherExists(
+    publisherId: number,
+    action: 'create' | 'update',
+  ) {
+    try {
+      this.publishersService.findOne(publisherId);
+    } catch (error) {
+      if (error instanceof NotFoundException) {
+        throw new NotFoundException(
+          `Cannot ${action} book: publisher with ID ${publisherId} not found`,
+        );
+      }
+      throw error;
+    }
+  }
+
+  private ensureGenresExist(
+    genreIds: number[],
+    action: 'create' | 'update',
+  ): number[] {
+    const uniqueGenreIds = [...new Set(genreIds)];
+
+    for (const genreId of uniqueGenreIds) {
+      try {
+        this.genresService.findOne(genreId);
+      } catch (error) {
+        if (error instanceof NotFoundException) {
+          throw new NotFoundException(
+            `Cannot ${action} book: genre with ID ${genreId} not found`,
+          );
+        }
+        throw error;
+      }
+    }
+
+    return uniqueGenreIds;
   }
 }

@@ -1,6 +1,8 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { BooksService } from './books.service';
 import { AuthorsService } from '../authors/authors.service';
+import { PublishersService } from '../publishers/publishers.service';
+import { GenresService } from '../genres/genres.service';
 
 describe('BooksService', () => {
   let service: BooksService;
@@ -11,6 +13,18 @@ describe('BooksService', () => {
         BooksService,
         {
           provide: AuthorsService,
+          useValue: {
+            findOne: jest.fn(),
+          },
+        },
+        {
+          provide: PublishersService,
+          useValue: {
+            findOne: jest.fn(),
+          },
+        },
+        {
+          provide: GenresService,
           useValue: {
             findOne: jest.fn(),
           },

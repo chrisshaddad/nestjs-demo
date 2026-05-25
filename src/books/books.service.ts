@@ -2,6 +2,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { AuthorsService } from '../authors/authors.service';
 import { CreateBookDto } from './dto/create-book.dto/create-book.dto';
 import { UpdateBookDto } from './dto/update-book.dto/update-book.dto';
+import { PublishersService } from 'src/publishers/publishers.service';
 
 @Injectable()
 export class BooksService {
@@ -11,20 +12,23 @@ export class BooksService {
       id: 1,
       title: 'The Sun is Also a Star',
       authorId: 1,
+      publisherId: 1,
     },
     {
       id: 2,
       title: 'Let Them Theory',
       authorId: 2,
+      publisherId: 1,
     },
     {
       id: 3,
       title: 'We Were Liars',
       authorId:3,
+      publisherId: 2,
     }
   ];
 
-  constructor(private readonly authorsService: AuthorsService) {}
+  constructor(private readonly authorsService: AuthorsService, private readonly publishersService: PublishersService) {}
 
   //add findAll method
   findAll() {
@@ -44,12 +48,17 @@ export class BooksService {
 
   //add create method
   create(createBookDto: CreateBookDto) {
-    const { title, authorId } = createBookDto;
+    const { title, authorId, publisherId } = createBookDto;
     const newBook = {
       id: this.books.length + 1,
       title,
       authorId,
+      publisherId,
     };
+    //validate author and publisher exist
+    this.authorsService.findOne(authorId);
+    this.publishersService.findOne(publisherId);
+
     this.books.push(newBook);
     return newBook;
   }
@@ -62,7 +71,11 @@ export class BooksService {
       this.authorsService.findOne(updateBookDto.authorId);
     }
 
-   const updatedBook = { ...book, ...updateBookDto };
+    if (updateBookDto.publisherId) {
+      this.publishersService.findOne(updateBookDto.publisherId);
+    }
+
+    const updatedBook = { ...book, ...updateBookDto };
 
     const index = this.books.findIndex(book => book.id === id);
    

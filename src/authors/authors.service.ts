@@ -1,6 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 
-@Injectable()
+@Injectable() //this class can be injected into other classes
 export class AuthorsService {
   private authors = [
     {

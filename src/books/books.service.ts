@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { AuthorsService } from '../authors/authors.service';
 import { CreateBookDto } from './dto/create-book.dto/create-book.dto';
+import { UpdateBookDto } from './dto/update-book.dto/update-book.dto';
 
 @Injectable()
 export class BooksService {
@@ -51,5 +52,22 @@ export class BooksService {
     };
     this.books.push(newBook);
     return newBook;
+  }
+
+  //add update method
+  update(id: number, updateBookDto: UpdateBookDto) {
+    const book = this.findOne(id); //find the book
+
+    if (updateBookDto.authorId) {
+      this.authorsService.findOne(updateBookDto.authorId);
+    }
+
+   const updatedBook = { ...book, ...updateBookDto };
+
+    const index = this.books.findIndex(book => book.id === id);
+   
+    this.books[index] = updatedBook;
+
+    return updatedBook;
   }
 }

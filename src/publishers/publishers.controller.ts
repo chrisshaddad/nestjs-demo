@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, Param, Patch, Post } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post } from '@nestjs/common';
 import { PublishersService } from './publishers.service';
 
 @Controller('publishers')
@@ -13,8 +13,8 @@ export class PublishersController {
 
     //return specific publisher by id
     @Get(':id')
-    findOne(@Param('id') id: string) {
-        return this.publishersService.findOne(Number(id));
+    findOne(@Param('id', ParseIntPipe) id: number) {
+        return this.publishersService.findOne(id);
     }
 
     //create a new publisher
@@ -26,15 +26,15 @@ export class PublishersController {
     //update a publisher
     @Patch(':id')
     update(
-        @Param('id') id: string,
+        @Param('id', ParseIntPipe) id: number,
         @Body('name') name: string,
     ) {
-        return this.publishersService.update(Number(id), name);
+        return this.publishersService.update(id, name);
     }
 
     //delete a publisher
     @Delete(':id')
-    delete(@Param('id') id: string) {
-        return this.publishersService.delete(Number(id));
+    delete(@Param('id', ParseIntPipe) id: number) {
+        return this.publishersService.delete(id);
     }
 }

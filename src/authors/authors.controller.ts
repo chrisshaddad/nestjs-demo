@@ -4,40 +4,50 @@ import {
   Delete,
   Get,
   Param,
+  ParseIntPipe,
   Patch,
   Post,
 } from '@nestjs/common';
+import { ApiCreatedResponse, ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import { AuthorsService } from './authors.service';
+import { CreateAuthorDto } from './dto/create-author.dto';
+import { UpdateAuthorDto } from './dto/update-author.dto';
 
+@ApiTags('authors')
 @Controller('authors')
 export class AuthorsController {
   constructor(private readonly authorsService: AuthorsService) {}
 
   @Get()
+  @ApiOkResponse({ description: 'Returns all authors.' })
   findAll() {
-    return { authors: this.authorsService.findAll() };
+    return this.authorsService.findAll();
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.authorsService.findOne(+id);
+  @ApiOkResponse({ description: 'Returns one author.' })
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.authorsService.findOne(id);
   }
 
   @Post()
-  create(@Body() author: { name: string; email: string }) {
+  @ApiCreatedResponse({ description: 'Creates an author.' })
+  create(@Body() author: CreateAuthorDto) {
     return this.authorsService.create(author);
   }
 
   @Patch(':id')
+  @ApiOkResponse({ description: 'Updates an author.' })
   update(
-    @Param('id') id: string,
-    @Body() authorUpdate: { name?: string; email?: string },
+    @Param('id', ParseIntPipe) id: number,
+    @Body() authorUpdate: UpdateAuthorDto,
   ) {
-    return this.authorsService.update(+id, authorUpdate);
+    return this.authorsService.update(id, authorUpdate);
   }
 
   @Delete(':id')
-  delete(@Param('id') id: string) {
-    return this.authorsService.delete(+id);
+  @ApiOkResponse({ description: 'Deletes an author.' })
+  delete(@Param('id', ParseIntPipe) id: number) {
+    return this.authorsService.delete(id);
   }
 }

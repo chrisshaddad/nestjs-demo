@@ -70,4 +70,15 @@ export class BooksService {
 
     return updatedBook;
   }
+
+  //add delete method
+  delete(id: number) {
+    const index = this.books.findIndex(book => book.id === id);
+    if (index === -1) {
+      throw new NotFoundException(`Book with ID ${id} not found`);
+    }
+    const book = this.books[index];
+    this.books.splice(index, 1);
+    return book;
+  }
 }

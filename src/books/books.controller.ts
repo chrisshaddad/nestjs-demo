@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Post, Patch } from '@nestjs/common';
+import { Body, Controller, Get, Param, Post, Patch, Delete } from '@nestjs/common';
 import { BooksService } from './books.service';
 import { CreateBookDto } from './dto/create-book.dto/create-book.dto';
 import { UpdateBookDto } from './dto/update-book.dto/update-book.dto';
@@ -34,5 +34,11 @@ export class BooksController {
     @Body() updateBookDto: UpdateBookDto,
   ) {
     return this.booksService.update(Number(id), updateBookDto);
+  }
+
+  //delete a book
+  @Delete(':id')
+  delete(@Param('id') id: string) {
+    return this.booksService.delete(Number(id));
   }
 }

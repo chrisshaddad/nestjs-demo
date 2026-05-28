@@ -3,4 +3,5 @@ export class Book {
   title!: string;
   authorId!: number;
   publishedYear?: number;
+  publisherId!: number;
 }

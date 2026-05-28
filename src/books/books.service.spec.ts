@@ -1,13 +1,14 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { BooksService } from './books.service';
 import { AuthorsService } from '../authors/authors.service';
+import { PublishersService } from '../publishers/publishers.service';
 
 describe('BooksService', () => {
   let service: BooksService;
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({
-      providers: [BooksService, AuthorsService],
+      providers: [BooksService, AuthorsService, PublishersService],
     }).compile();
 
     service = module.get<BooksService>(BooksService);

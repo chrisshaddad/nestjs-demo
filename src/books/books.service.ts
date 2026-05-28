@@ -18,7 +18,14 @@ export class BooksService {
 
   constructor(private readonly authorsService: AuthorsService) {}
 
-  findAll() {
+  findAll(includeAuthor = false) {
+    if (includeAuthor) {
+      return this.books.map((book) => ({
+        ...book,
+        author: this.authorsService.findOne(book.authorId),
+      }));
+    }
+
     return this.books;
   }
 

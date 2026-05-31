@@ -1,3 +1,4 @@
+import { ApiTags } from '@nestjs/swagger';
 import {
   Body,
   Controller,
@@ -6,11 +7,13 @@ import {
   Param,
   Patch,
   Post,
+  ParseIntPipe,
 } from '@nestjs/common';
 import { GenresService } from './genres.service';
 import { CreateGenreDto } from './dto/create-genre.dto';
 import { UpdateGenreDto } from './dto/update-genre.dto';
 
+@ApiTags('genres')
 @Controller('genres')
 export class GenresController {
   constructor(private readonly genresService: GenresService) {}
@@ -21,8 +24,8 @@ export class GenresController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.genresService.findOne(+id);
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.genresService.findOne(id);
   }
 
   @Post()
@@ -31,12 +34,15 @@ export class GenresController {
   }
 
   @Patch(':id')
-  update(@Param('id') id: string, @Body() updateGenreDto: UpdateGenreDto) {
-    return this.genresService.update(+id, updateGenreDto);
+  update(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() updateGenreDto: UpdateGenreDto,
+  ) {
+    return this.genresService.update(id, updateGenreDto);
   }
 
   @Delete(':id')
-  delete(@Param('id') id: string) {
-    return this.genresService.delete(+id);
+  delete(@Param('id', ParseIntPipe) id: number) {
+    return this.genresService.delete(id);
   }
 }

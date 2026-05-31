@@ -1,3 +1,4 @@
+import { ApiTags } from '@nestjs/swagger';
 import {
   Body,
   Controller,
@@ -6,11 +7,13 @@ import {
   Param,
   Patch,
   Post,
+  ParseIntPipe,
 } from '@nestjs/common';
 import { PublishersService } from './publishers.service';
 import { CreatePublisherDto } from './dto/create-publisher.dto';
 import { UpdatePublisherDto } from './dto/update-publisher.dto';
 
+@ApiTags('publishers')
 @Controller('publishers')
 export class PublishersController {
   constructor(private readonly publishersService: PublishersService) {}
@@ -21,8 +24,8 @@ export class PublishersController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.publishersService.findOne(+id);
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.publishersService.findOne(id);
   }
 
   @Post()
@@ -32,14 +35,14 @@ export class PublishersController {
 
   @Patch(':id')
   update(
-    @Param('id') id: string,
+    @Param('id', ParseIntPipe) id: number,
     @Body() updatePublisherDto: UpdatePublisherDto,
   ) {
-    return this.publishersService.update(+id, updatePublisherDto);
+    return this.publishersService.update(id, updatePublisherDto);
   }
 
   @Delete(':id')
-  delete(@Param('id') id: string) {
-    return this.publishersService.delete(+id);
+  delete(@Param('id', ParseIntPipe) id: number) {
+    return this.publishersService.delete(id);
   }
 }

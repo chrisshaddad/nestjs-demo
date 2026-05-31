@@ -6,6 +6,7 @@ import {
   Param,
   Patch,
   Post,
+  Query,
 } from '@nestjs/common';
 import { BooksService } from './books.service';
 import { CreateBookDto } from './dto/create-book.dto';
@@ -16,8 +17,9 @@ export class BooksController {
   constructor(private readonly booksService: BooksService) {}
 
   @Get()
-  findAll() {
-    return { books: this.booksService.findAll() };
+  findAll(@Query('includeAuthor') includeAuthor?: string) {
+    const include = includeAuthor === 'true';
+    return { books: this.booksService.findAll(include) };
   }
 
   @Get(':id')

@@ -41,8 +41,23 @@ export class BooksService {
     private readonly genresService: GenresService,
   ) {}
 
-  findAll() {
-    return this.books;
+  findAll(includeAuthor: boolean = false) {
+    if (!includeAuthor) {
+      return this.books;
+    }
+
+    return this.books.map((book) => {
+      const author = this.authorsService.findOne(book.authorId);
+      return {
+        id: book.id,
+        title: book.title,
+        author,
+        authorId: book.authorId,
+        publisherId: book.publisherId,
+        genreIds: book.genreIds,
+        publishedYear: book.publishedYear,
+      };
+    });
   }
 
   findOne(id: number) {

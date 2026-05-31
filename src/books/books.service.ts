@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { AuthorsService } from '../authors/authors.service';
 import { PublishersService } from '../publishers/publishers.service';
+import { GenresService } from '../genres/genres.service';
 import { Book } from './entities/book.entity';
 import { CreateBookDto } from './dto/create-book.dto';
 import { UpdateBookDto } from './dto/update-book.dto';
@@ -13,6 +14,7 @@ export class BooksService {
       title: 'Pride and Prejudice',
       authorId: 1,
       publisherId: 1,
+      genreIds: [1, 2, 4],
       publishedYear: 1813,
     },
     {
@@ -20,6 +22,7 @@ export class BooksService {
       title: 'Great Expectations',
       authorId: 2,
       publisherId: 2,
+      genreIds: [1, 4],
       publishedYear: 1861,
     },
     {
@@ -27,6 +30,7 @@ export class BooksService {
       title: 'Adventures of Huckleberry Finn',
       authorId: 3,
       publisherId: 3,
+      genreIds: [1, 3],
       publishedYear: 1884,
     },
   ];
@@ -34,6 +38,7 @@ export class BooksService {
   constructor(
     private readonly authorsService: AuthorsService,
     private readonly publishersService: PublishersService,
+    private readonly genresService: GenresService,
   ) {}
 
   findAll() {
@@ -51,6 +56,10 @@ export class BooksService {
   create(createBookDto: CreateBookDto) {
     this.authorsService.findOne(createBookDto.authorId);
     this.publishersService.findOne(createBookDto.publisherId);
+
+    if (createBookDto.genreIds && createBookDto.genreIds.length > 0) {
+      this.genresService.findByIds(createBookDto.genreIds);
+    }
 
     const newBook: Book = {
       id: this.books.length ? this.books[this.books.length - 1].id + 1 : 1,
@@ -72,6 +81,13 @@ export class BooksService {
 
     if (updateBookDto.publisherId !== undefined) {
       this.publishersService.findOne(updateBookDto.publisherId);
+    }
+
+    if (
+      updateBookDto.genreIds !== undefined &&
+      updateBookDto.genreIds.length > 0
+    ) {
+      this.genresService.findByIds(updateBookDto.genreIds);
     }
 
     this.books[bookIndex] = {

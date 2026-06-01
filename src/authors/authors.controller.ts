@@ -3,7 +3,9 @@ import {
   Controller,
   Delete,
   Get,
+  HttpStatus,
   Param,
+  ParseIntPipe,
   Patch,
   Post,
 } from '@nestjs/common';
@@ -15,29 +17,37 @@ export class AuthorsController {
 
   @Get()
   findAll() {
-    return { authors: this.authorsService.findAll() };
+    const authors = this.authorsService.findAll();
+    return { status: HttpStatus.OK, body: authors };
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.authorsService.findOne(+id);
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    const author = this.authorsService.findOne(id);
+    return { status: HttpStatus.OK, body: author };
   }
 
   @Post()
   create(@Body() author: { name: string; email: string }) {
-    return this.authorsService.create(author);
+    const createdAuthor = this.authorsService.create(author);
+    return { status: HttpStatus.CREATED, body: createdAuthor };
   }
 
   @Patch(':id')
   update(
-    @Param('id') id: string,
+    @Param('id', ParseIntPipe) id: number,
     @Body() authorUpdate: { name?: string; email?: string },
   ) {
-    return this.authorsService.update(+id, authorUpdate);
+    const updatedAuthor = this.authorsService.update(id, authorUpdate);
+    return { status: HttpStatus.OK, body: updatedAuthor };
   }
 
   @Delete(':id')
-  delete(@Param('id') id: string) {
-    return this.authorsService.delete(+id);
+  delete(@Param('id', ParseIntPipe) id: number) {
+    this.authorsService.delete(id);
+    return {
+      status: HttpStatus.NO_CONTENT,
+      body: `Author with ID ${id} has been deleted successfully`,
+    };
   }
 }

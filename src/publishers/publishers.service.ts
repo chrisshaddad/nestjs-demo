@@ -1,0 +1,66 @@
+import { Injectable, NotFoundException } from '@nestjs/common';
+
+@Injectable()
+export class PublishersService {
+    private publishers = [
+    {
+        id: 1,
+        name: 'Penguin Random House',
+        address: '175 Fifth Avenue, New York, NY 10010'
+    },
+    {
+        id: 2,
+        name: 'HarperCollins',
+        address: '195 Broadway, New York, NY 10007'
+    },
+    {
+        id: 3,
+        name: 'Simon & Schuster',
+        address: '123 Main Street, New York, NY 10001'
+    },
+    ];
+
+    findAll() {
+        return this.publishers;
+    }
+
+    findOne(id: number) {
+        const publisher = this.publishers.find((publisher) => publisher.id === id);
+        if (!publisher) {
+            throw new NotFoundException(`Publisher with ID ${id} not found`);
+        }
+        return publisher;
+    }
+
+    create(publisher: { name: string; address: string }) {
+        const newPublisher = {
+            id: this.publishers[this.publishers.length - 1].id + 1,
+            ...publisher,
+        };
+        this.publishers.push(newPublisher);
+        return newPublisher;
+    }
+
+    update(id: number, publisher: { name?: string; address?: string }) {
+        const publisherIndex = this.publishers.findIndex((publisher) => publisher.id === id);
+        
+        if (publisherIndex === -1) {
+            throw new NotFoundException(`Publisher with ID ${id} not found`);
+        }
+        this.publishers[publisherIndex] = {
+            ...this.publishers[publisherIndex],
+            ...publisher,
+        };
+        return this.publishers[publisherIndex];
+    }  
+
+    delete(id: number) {
+        const publisherIndex = this.publishers.findIndex((publisher) => publisher.id === id);
+        if (publisherIndex === -1) {
+            throw new NotFoundException(`Publisher with ID ${id} not found`);
+        }
+        this.publishers.splice(publisherIndex, 1);
+        
+        return publisherIndex;
+    }
+}

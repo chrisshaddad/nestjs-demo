@@ -6,8 +6,11 @@ import {
   Param,
   Patch,
   Post,
+  ParseIntPipe,
 } from '@nestjs/common';
 import { AuthorsService } from './authors.service';
+import { CreateAuthorDto } from './dto/create-author.dto';
+import { UpdateAuthorDto } from './dto/update-author.dto';
 
 @Controller('authors')
 export class AuthorsController {
@@ -19,25 +22,25 @@ export class AuthorsController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.authorsService.findOne(+id);
+  findOne(@Param('id', ParseIntPipe) id: number) {
+    return this.authorsService.findOne(id);
   }
 
   @Post()
-  create(@Body() author: { name: string; email: string }) {
+  create(@Body() author: CreateAuthorDto) {
     return this.authorsService.create(author);
   }
 
   @Patch(':id')
   update(
-    @Param('id') id: string,
-    @Body() authorUpdate: { name?: string; email?: string },
+    @Param('id', ParseIntPipe) id: number,
+    @Body() authorUpdate: UpdateAuthorDto,
   ) {
-    return this.authorsService.update(+id, authorUpdate);
+    return this.authorsService.update(id, authorUpdate);
   }
 
   @Delete(':id')
-  delete(@Param('id') id: string) {
-    return this.authorsService.delete(+id);
+  delete(@Param('id', ParseIntPipe) id: number) {
+    return this.authorsService.delete(id);
   }
 }

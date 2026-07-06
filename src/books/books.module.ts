@@ -1,11 +1,13 @@
 import { Module } from '@nestjs/common';
-import { BooksService } from './books.service';
 import { BooksController } from './books.controller';
-import { AuthorsModule } from 'src/authors/authors.module';
+import { BooksService } from './books.service';
+import { AuthorsModule } from '../authors/authors.module';
+import { PublishersModule } from '../publishers/publishers.module';
+import { GenresModule } from '../genres/genres.module';
 
 @Module({
-  providers: [BooksService],
+  imports: [AuthorsModule, PublishersModule, GenresModule],
   controllers: [BooksController],
-  imports: [AuthorsModule],
+  providers: [BooksService],
 })
 export class BooksModule {}
